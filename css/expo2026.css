@@ -1,0 +1,536 @@
+/* =====================================================================
+   DISEÑO EXPOSICIÓN 2026 — «Pasión por enseñar»
+   ---------------------------------------------------------------------
+   Hoja de estilo nueva, sacada de los paneles impresos definitivos
+   (media/paneles/). Sustituye al estilo antiguo (css/estilo.css) en las
+   páginas que ya usan el diseño nuevo; de momento, los-paneles.html.
+   Debe parecer la exposición impresa: papel crema, filetes dorados finos,
+   sin colores fuertes ni sombras grandes.
+   ===================================================================== */
+
+:root {
+  --expo-papel-centro: #f8efd9;
+  --expo-papel-medio: #f4e9d0;
+  --expo-papel-borde: #efe1c1;
+  --expo-tarjeta: #fbf3df;
+  --expo-titulo: #3a1d0a;
+  --expo-texto: #34210f;
+  --expo-acento: #8c5a14;
+  --expo-dorado: #b8893a;
+  --expo-dorado-suave: rgba(184, 137, 58, 0.45);
+  --expo-fuente-titulo: "Gelasio", Georgia, "Times New Roman", serif;
+  --expo-fuente-texto: "Crimson Text", Georgia, "Times New Roman", serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body.expo {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--expo-papel-medio);
+  background-image: radial-gradient(ellipse at 50% 42%, var(--expo-papel-centro) 0%, var(--expo-papel-medio) 55%, var(--expo-papel-borde) 100%);
+  background-attachment: fixed;
+  color: var(--expo-texto);
+  font-family: var(--expo-fuente-texto);
+  font-size: 19px;
+  line-height: 1.55;
+}
+
+.expo img {
+  max-width: 100%;
+  display: block;
+}
+
+.expo a {
+  color: var(--expo-acento);
+}
+
+/* Texto solo para lectores de pantalla (p. ej. el « · » entre etiqueta y título). */
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* --------------------------- Página con doble marco ------------------------------- */
+/* Como los paneles: filete exterior marrón oscuro y filete interior dorado,
+   con un rombo dorado en cada esquina. */
+
+.expo-pagina {
+  position: relative;
+  max-width: 72rem;
+  margin: 0.75rem;
+  padding: 1rem 1rem 2rem;
+  border: 3px solid var(--expo-titulo);
+  outline: 1px solid var(--expo-dorado);
+  outline-offset: -9px;
+}
+
+.expo-pagina::before,
+.expo-pagina::after {
+  content: "◆";
+  position: absolute;
+  top: 2px;
+  color: var(--expo-dorado);
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+.expo-pagina::before {
+  left: 3px;
+}
+
+.expo-pagina::after {
+  right: 3px;
+}
+
+.expo-volver-barra {
+  padding: 0.25rem 0.5rem 0;
+}
+
+.expo-volver {
+  display: inline-block;
+  padding: 0.6rem 0.25rem;
+  min-height: 44px;
+  font-family: var(--expo-fuente-texto);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: var(--expo-acento);
+  text-decoration: none;
+}
+
+.expo-volver:hover,
+.expo-volver:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: var(--expo-dorado);
+}
+
+.expo-pie-pagina {
+  margin: 2rem 0 0;
+  text-align: center;
+}
+
+/* --------------------------------- Cabecera ---------------------------------------- */
+
+.expo-cabecera {
+  text-align: center;
+  padding: 0.75rem 0.5rem 0;
+}
+
+.expo-etiqueta {
+  margin: 0 0 0.6rem;
+  font-family: var(--expo-fuente-texto);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  color: var(--expo-acento);
+}
+
+.expo-titulo {
+  margin: 0;
+  font-family: var(--expo-fuente-titulo);
+  font-weight: 700;
+  font-size: 1.55rem;
+  line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: var(--expo-titulo);
+}
+
+.expo-subtitulo {
+  margin: 0.5rem 0 0;
+  font-family: var(--expo-fuente-texto);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--expo-acento);
+}
+
+/* Línea fina dorada con un pequeño rombo en el centro. */
+.expo-filete {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: min(22rem, 80%);
+  margin: 1rem auto 0;
+}
+
+.expo-filete::before,
+.expo-filete::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--expo-dorado);
+}
+
+.expo-rombo {
+  color: var(--expo-dorado);
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+/* --------------------------------- Sección ---------------------------------------- */
+
+.expo-seccion {
+  margin-top: 2.25rem;
+}
+
+.expo-seccion-titulo {
+  margin: 0;
+  font-family: var(--expo-fuente-titulo);
+  font-weight: 700;
+  font-size: 1.3rem;
+  text-align: center;
+  color: var(--expo-titulo);
+}
+
+.expo-seccion-intro {
+  margin: 0.3rem 0 1.75rem;
+  text-align: center;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--expo-acento);
+}
+
+/* ------------------------------ Galería de paneles -------------------------------- */
+
+.paneles-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+/* Cada ficha es un recuadro crema con borde dorado fino y esquinas en
+   ángulo, como las fichas del Panel 18. */
+.panel-enlace {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0.6rem 0.6rem 0.75rem;
+  background: var(--expo-tarjeta);
+  border: 1px solid var(--expo-dorado-suave);
+  color: var(--expo-texto);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.2s ease;
+}
+
+.panel-enlace::before,
+.panel-enlace::after,
+.panel-pie::before,
+.panel-pie::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--expo-dorado);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.panel-enlace::before {
+  top: 4px;
+  left: 4px;
+  border-width: 1px 0 0 1px;
+}
+
+.panel-enlace::after {
+  top: 4px;
+  right: 4px;
+  border-width: 1px 1px 0 0;
+}
+
+.panel-pie::before {
+  bottom: 4px;
+  left: 4px;
+  border-width: 0 0 1px 1px;
+}
+
+.panel-pie::after {
+  bottom: 4px;
+  right: 4px;
+  border-width: 0 1px 1px 0;
+}
+
+.panel-enlace:hover,
+.panel-enlace:focus-visible {
+  border-color: var(--expo-dorado);
+}
+
+.panel-enlace:focus-visible {
+  outline: 2px solid var(--expo-acento);
+  outline-offset: 3px;
+}
+
+/* Marco tipo foto antigua: la caja tiene proporción fija para que las
+   fichas queden alineadas, y el marco (paspartú claro entre dos filetes
+   dorados) va en la propia imagen, así abraza cada panel —vertical o
+   apaisado— entero, sin recortar su texto. */
+.panel-marco {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 5;
+  margin: 0.45rem 0.45rem 0;
+}
+
+.panel-marco img {
+  width: auto;
+  height: auto;
+  max-width: calc(100% - 6px);
+  max-height: calc(100% - 6px);
+  padding: 4px;
+  background: var(--expo-papel-centro);
+  border: 1px solid var(--expo-dorado);
+  outline: 1px solid var(--expo-dorado-suave);
+  outline-offset: 2px;
+}
+
+.panel-pie {
+  display: block;
+  margin-top: 0.7rem;
+  padding: 0 0.3rem 0.35rem;
+  text-align: center;
+}
+
+.panel-etiqueta {
+  display: block;
+  font-family: var(--expo-fuente-texto);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  /* Compensa el espaciado tras la última letra para que quede centrado. */
+  margin-right: -0.35em;
+  color: var(--expo-acento);
+}
+
+.panel-titulo {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: var(--expo-fuente-titulo);
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.25;
+  color: var(--expo-titulo);
+}
+
+/* Los contextos históricos: el periodo en cursiva, como los subtítulos. */
+.panel-ficha-contexto .panel-titulo {
+  font-family: var(--expo-fuente-texto);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.05rem;
+  color: var(--expo-acento);
+}
+
+/* ------------------------------ Pantallas más anchas ------------------------------ */
+
+@media (min-width: 700px) {
+  .expo-pagina {
+    margin: 1.5rem auto;
+    width: calc(100% - 3rem);
+    padding: 1.5rem 2.5rem 2.5rem;
+    border-width: 4px;
+    outline-offset: -12px;
+  }
+
+  .expo-titulo {
+    font-size: 2.6rem;
+  }
+
+  .expo-subtitulo {
+    font-size: 1.2rem;
+  }
+
+  .expo-seccion-titulo {
+    font-size: 1.6rem;
+  }
+
+  .paneles-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .panel-titulo {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 1000px) {
+  .expo-titulo {
+    font-size: 3rem;
+  }
+
+  .paneles-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+/* ------------------------------ Visor a pantalla completa ------------------------- */
+/* Fondo marrón muy oscuro (no negro puro) y botones con filete dorado. */
+
+.visor {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(36, 20, 8, 0.96);
+  touch-action: pan-y pinch-zoom;
+}
+
+.visor[hidden] {
+  display: none;
+}
+
+body.visor-abierto {
+  overflow: hidden;
+}
+
+.visor-figura {
+  margin: 0;
+  max-width: 100%;
+  max-height: 100%;
+  padding: 3.5rem 0.75rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.visor-imagen {
+  max-width: 100%;
+  max-height: calc(100vh - 7.5rem);
+  max-height: calc(100dvh - 7.5rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.visor-pie {
+  margin-top: 0.75rem;
+  font-family: var(--expo-fuente-texto);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--expo-tarjeta);
+  text-align: center;
+}
+
+.visor-contador {
+  display: inline-block;
+  margin-left: 0.6rem;
+  font-style: normal;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  color: var(--expo-dorado);
+}
+
+.visor-boton {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--expo-dorado);
+  border-radius: 0;
+  background: rgba(58, 29, 10, 0.85);
+  color: var(--expo-tarjeta);
+  font-family: var(--expo-fuente-texto);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.visor-boton:hover,
+.visor-boton:focus-visible {
+  background: var(--expo-acento);
+}
+
+.visor-boton:focus-visible {
+  outline: 2px solid var(--expo-tarjeta);
+  outline-offset: 2px;
+}
+
+.visor-cerrar {
+  top: 0.6rem;
+  right: 0.6rem;
+  font-size: 1.2rem;
+}
+
+.visor-anterior,
+.visor-siguiente {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.visor-anterior {
+  left: 0.5rem;
+}
+
+.visor-siguiente {
+  right: 0.5rem;
+}
+
+/* En el móvil las flechas bajan a la parte inferior para no tapar el panel. */
+@media (max-width: 699px) {
+  .visor-figura {
+    padding-bottom: 4.5rem;
+  }
+
+  .visor-imagen {
+    max-height: calc(100vh - 11rem);
+    max-height: calc(100dvh - 11rem);
+  }
+
+  .visor-anterior,
+  .visor-siguiente {
+    top: auto;
+    bottom: 0.9rem;
+    transform: none;
+  }
+
+  .visor-anterior {
+    left: calc(50% - 60px);
+  }
+
+  .visor-siguiente {
+    right: calc(50% - 60px);
+  }
+}
+
+@media (min-width: 700px) {
+  .visor-figura {
+    padding: 3.5rem 5rem 1rem;
+  }
+
+  .visor-anterior {
+    left: 1rem;
+  }
+
+  .visor-siguiente {
+    right: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-enlace {
+    transition: none;
+  }
+}
