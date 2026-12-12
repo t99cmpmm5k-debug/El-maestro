@@ -1,0 +1,55 @@
+/* ------------------------- Portada: botón «Vivir la exposición» -------------------- */
+/*
+  Botón principal de la portada que lleva a recorrido.html. Va en su propia
+  hoja (cargada después de estilo.css) y usa sus mismas variables de color.
+*/
+
+.vivir-expo {
+  max-width: 28rem;
+  margin: 0.5rem auto 2.5rem;
+  padding: 0 1.5rem;
+  text-align: center;
+}
+
+.boton-vivir-expo {
+  display: block;
+  min-height: 64px;
+  padding: 1.2rem 1.5rem;
+  background: var(--color-boton-fondo);
+  color: var(--color-boton-texto);
+  border: 1px solid var(--color-acento);
+  outline: 1px solid var(--color-acento);
+  outline-offset: 3px;
+  border-radius: 4px;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: bold;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(60, 41, 27, 0.28);
+}
+
+.boton-vivir-expo:hover,
+.boton-vivir-expo:active {
+  background: var(--color-boton-fondo-activo);
+}
+
+.boton-vivir-expo:focus-visible {
+  outline: 2px solid var(--color-texto);
+  outline-offset: 4px;
+}
+
+.vivir-expo-nota {
+  margin: 0.9rem auto 0;
+  max-width: 22rem;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--color-texto-suave);
+}
+
+@media (min-width: 700px) {
+  .boton-vivir-expo {
+    font-size: 1.6rem;
+  }
+}

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fulgencio Romera Asensio · Pasión por enseñar</title>
+<meta name="claude:search" content="Exposición homenaje en formato de relato para móvil. Se avanza deslizando por las épocas de la vida de un maestro, con sus paneles, fotos históricas, vídeos y audios que se reproducen dentro, y un muro donde los visitantes dejan mensajes. Estilo de museo con granate y sala oscura.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--g:#5a1520;--g2:#3a0c14;--wall:#141110;--wall2:#1e1916;--ink:#f4ede4;--soft:#c4b6a7;--line:#342b26;--acc:#e3c590}
+*{box-sizing:border-box;min-width:0}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth}
+body{margin:0;background:var(--wall);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.sc{min-height:100svh;scroll-snap-align:start;position:relative;display:flex;align-items:center}
+.in-up{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.on .in-up{opacity:1;transform:none}
+.on .d1{transition-delay:.12s}.on .d2{transition-delay:.24s}.on .d3{transition-delay:.36s}.on .d4{transition-delay:.48s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.in-up{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:fixed;top:0;left:0;right:0;z-index:30;height:calc(46px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 14px 0;display:flex;align-items:center;gap:12px;background:linear-gradient(#141110e6,#14111000);pointer-events:none;opacity:0;transition:opacity .4s}
+.bar.show{opacity:1}
+.bar span{font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar b{font-weight:500;color:var(--acc)}
+.prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc);z-index:31}
+</style>
+<div class="prog" id="prog"></div>
+<div class="bar" id="bar"><span id="barT"></span></div>
+
+<style>
+.intro{background:radial-gradient(120% 80% at 70% 25%,#721b29 0%,var(--g) 45%,var(--g2) 100%);overflow:hidden;flex-direction:column;justify-content:center;padding:calc(30px + env(safe-area-inset-top)) 22px 140px;text-align:center}
+.intro .pic{width:min(62vw,300px);margin:0 auto 26px;position:relative}
+.intro .pic img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 12%;border:8px solid var(--ink);box-shadow:0 40px 70px -30px #000;animation:breathe 14s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.03)}}
+.intro .k{font-size:14px;color:var(--acc);margin:0 0 10px;font-weight:500}
+.intro h1{font-size:clamp(42px,11vw,96px)}
+.intro .m{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(26px,6vw,42px);color:#f1d9b0;margin:10px 0 4px}
+.intro .y{color:var(--soft);font-size:15px;margin:0}
+.go{margin:30px auto 0;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--ink);color:var(--g2);font-weight:600;font-size:15px}
+.hint{text-align:center;position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));left:0;right:0;font-size:13px;color:#e9d8c6;z-index:2}
+.hint i{display:block;width:22px;height:22px;margin:6px auto 0;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{translate:0 7px}}
+.vill{position:absolute;left:0;right:0;bottom:0;height:min(42vw,280px);background:url(media/pueblo.jpg) center bottom/cover no-repeat;mix-blend-mode:luminosity;opacity:.35;-webkit-mask:linear-gradient(transparent,#000 65%);mask:linear-gradient(transparent,#000 65%)}
+@media(min-width:900px){.intro{flex-direction:row;gap:64px;text-align:left;padding-left:8vw;padding-right:8vw}.intro .pic{margin:0;width:340px;order:2}.go{margin-left:0}}
+</style>
+<section class="sc intro" id="inicio" data-t="Inicio">
+  <div class="pic in-up"><img src="media/retrato.jpg" alt="Retrato de Fulgencio Romera Asensio"></div>
+  <div style="position:relative;z-index:2">
+    <p class="k in-up d1">Exposición · Puerto Lumbreras</p>
+    <h1 class="in-up d2">Fulgencio Romera Asensio</h1>
+    <p class="m in-up d3">«Pasión por enseñar»</p>
+    <p class="y in-up d3">1923 – 2021</p>
+    <button class="go in-up d4" id="go">Comenzar el recorrido</button>
+  </div>
+  <p class="hint">Desliza hacia arriba<i></i></p>
+  <div class="vill" aria-hidden="true"></div>
+</section>
+
+<style>
+.vid{background:var(--wall);padding:80px 18px;justify-content:center}
+.vid .box{width:min(100%,980px)}
+.vid h2{font-size:clamp(30px,6vw,46px);margin-bottom:6px}
+.vid p{color:var(--soft);margin:0 0 20px}
+.frame16{position:relative;aspect-ratio:16/9;background:#0b0909;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.frame16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.soon{text-align:center;color:var(--soft);font-size:15px;padding:20px}
+.soon b{display:block;font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--ink);font-weight:600}
+.playbig{width:84px;height:84px;border-radius:50%;background:var(--ink);color:var(--g2);display:grid;place-items:center;box-shadow:0 20px 50px -10px #000}
+.playbig svg{width:30px;height:30px;margin-left:5px;fill:currentColor}
+</style>
+<section class="sc vid" id="video" data-t="Vídeo de presentación">
+  <div class="box">
+    <h2 class="in-up">Vídeo de presentación</h2>
+    <p class="in-up d1">Un recorrido por la exposición antes de empezar.</p>
+    <div class="frame16 in-up d2" id="vbox"></div>
+  </div>
+</section>
+
+<div id="story"></div>
+
+<style>
+.muro{background:radial-gradient(120% 80% at 30% 0%,#6a1925 0%,var(--g) 40%,var(--g2) 100%);padding:80px 18px;justify-content:center}
+.muro .box{width:min(100%,980px)}
+.muro h2{font-size:clamp(34px,7vw,56px)}
+.muro p{color:#ead9c8;max-width:560px}
+.pad{margin-top:18px;height:min(70svh,640px);background:#fff;border-radius:6px;overflow:hidden}
+.pad iframe{width:100%;height:100%;border:0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--g2);font-weight:600;text-decoration:none;margin-top:16px}
+.padsoon{margin-top:18px;border:1px dashed #b98a8f;border-radius:6px;padding:34px 20px;text-align:center;color:#ead9c8}
+</style>
+<section class="sc muro" id="muro" data-t="Muro de recuerdos">
+  <div class="box">
+    <h2 class="in-up">Deja tu recuerdo</h2>
+    <p class="in-up d1">Escribe un mensaje, una anécdota o unas palabras para el maestro. Se publicarán en este muro.</p>
+    <div id="padbox" class="in-up d2"></div>
+  </div>
+</section>
+
+<style>
+.fin{background:var(--wall);flex-direction:column;justify-content:center;text-align:center;padding:80px 22px 200px;overflow:hidden}
+.fin h2{font-size:clamp(40px,9vw,80px)}
+.fin p{color:var(--soft);margin:12px 0 0}
+.fin .btn{background:transparent;color:var(--ink);border:1px solid #6b5b52}
+</style>
+<section class="sc fin" id="fin" data-t="Final">
+  <p class="in-up" style="color:var(--acc);font-weight:500">Exposición «Pasión por enseñar»</p>
+  <h2 class="in-up d1">Fulgencio Romera Asensio</h2>
+  <p class="in-up d2">Puerto Lumbreras · 1923 – 2021</p>
+  <div class="in-up d3"><button class="btn" id="again">Volver al inicio</button> <a class="btn" href="index.html">Volver a la web</a></div>
+  <div class="vill" aria-hidden="true"></div>
+</section>
+
+<style>
+.cov{overflow:hidden;align-items:flex-end;padding:0 0 calc(40px + env(safe-area-inset-bottom))}
+.cov .bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:grayscale(.25) sepia(.25) brightness(.62);transform:scale(1.12);transition:transform 9s ease-out}
+.cov.on .bg{transform:scale(1)}
+.cov::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#14111033 0%,#14111000 35%,#141110 92%)}
+.cov .tx{position:relative;z-index:2;padding:0 22px;width:min(100%,1100px);margin:0 auto}
+.cov .yr{font-family:'Cormorant Garamond',serif;font-size:clamp(60px,17vw,150px);line-height:.9;color:var(--acc);font-weight:500;letter-spacing:-.02em}
+.cov h2{font-size:clamp(32px,7.5vw,62px);margin-top:10px}
+.cov .s{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(20px,4.6vw,28px);color:#eedfcd;margin:8px 0 0;max-width:720px}
+.cov .ph{font-size:12px;color:#bfae9c;margin:22px 0 0;max-width:620px;line-height:1.45}
+.ctxb{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid #ffffff55;margin-top:18px;font-size:14px;font-weight:500;background:#00000033;backdrop-filter:blur(6px)}
+.sc.pn{padding:calc(64px + env(safe-area-inset-top)) 18px 40px;background:var(--wall)}
+.pn:nth-of-type(even){background:var(--wall2)}
+.pn .wrap{width:min(100%,1180px);margin:0 auto;display:grid;gap:22px;align-items:center}
+.pn .lab{font-size:13px;color:var(--acc);font-weight:500;margin:0}
+.pn h3{font-size:clamp(30px,7vw,52px);margin-top:4px}
+.pn .sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(19px,4.4vw,24px);color:var(--soft);margin:6px 0 0}
+.shot{display:block;width:100%;background:#0b0909;padding:8px;box-shadow:0 30px 60px -30px #000;position:relative}
+.shot img{display:block;width:100%;height:auto;max-height:58svh;object-fit:contain;margin:0 auto}
+.shot .tap{position:absolute;right:14px;bottom:14px;display:flex;align-items:center;gap:6px;background:#141110d9;border:1px solid #ffffff2a;border-radius:999px;padding:7px 12px;font-size:12px;color:var(--ink)}
+.q{margin:18px 0 0;padding-left:16px;border-left:2px solid var(--acc);font-family:'Cormorant Garamond',serif;font-size:clamp(22px,5vw,30px);line-height:1.25}
+.q cite{display:block;font:500 13px Inter,sans-serif;color:var(--soft);font-style:normal;margin-top:8px}
+.med{display:grid;gap:10px;margin-top:18px}
+.mv{display:flex;align-items:center;gap:14px;text-align:left;min-height:64px;padding:10px 16px 10px 10px;border-radius:14px;background:#ffffff0d;border:1px solid #ffffff17;transition:background .2s}
+.mv:hover{background:#ffffff17}
+.mv .pl{flex:none;width:44px;height:44px;border-radius:50%;background:var(--acc);color:#2a0a10;display:grid;place-items:center}
+.mv .pl svg{width:16px;height:16px;margin-left:3px;fill:currentColor}
+.mv span{font-size:15px;line-height:1.35}
+.mv small{display:block;color:var(--soft);font-size:12px}
+@media(min-width:900px){.pn .wrap{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px}.pn.wide .wrap{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.shot img{max-height:78svh}}
+.voices{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;margin:18px -18px 0;padding-left:18px;padding-right:18px;scrollbar-width:none}
+.voices::-webkit-scrollbar{display:none}
+.vc{flex:0 0 min(80%,320px);scroll-snap-align:start;background:#ffffff0c;border:1px solid #ffffff17;border-radius:16px;padding:18px;text-align:left;display:flex;flex-direction:column;gap:12px}
+.vc .hd{display:flex;align-items:center;gap:12px}
+.vc img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--acc)}
+.vc b{display:block;font-weight:600;font-size:15px;line-height:1.25}
+.vc small{color:var(--soft);font-size:12px}
+.vc p{margin:0;font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1.25;flex:1}
+.vc .mv{min-height:48px;padding:6px 14px 6px 6px}
+.vc .mv .pl{width:36px;height:36px}
+.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:14px 10px;margin-top:20px}
+.rp{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.rp .av{position:relative;width:76px;height:76px}
+.rp img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #ffffff2a;transition:border-color .2s,transform .2s}
+.rp:hover img{border-color:var(--acc);transform:scale(1.04)}
+.rp .av i{position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;border-radius:50%;background:var(--acc);display:grid;place-items:center}
+.rp .av i svg{width:10px;height:10px;margin-left:2px;fill:#2a0a10}
+.rp span{font-size:12.5px;line-height:1.25}
+.rp small{display:block;color:var(--soft);font-size:11px;font-style:italic}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:4px}
+</style>
+
+<style>
+.ov{position:fixed;inset:0;z-index:100;background:#0a0808f2;display:none;flex-direction:column}
+.ov.open{display:flex}
+.ovt{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+.ovt div{flex:1;min-width:0}
+.ovt b{display:block;font-size:12px;font-weight:500;color:var(--acc)}
+.ovt span{display:block;font-family:'Cormorant Garamond',serif;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic{width:44px;height:44px;border-radius:50%;border:1px solid #3a312c;background:#161312;display:grid;place-items:center;flex:none}
+.ic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cnt{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+.track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:8px 10px calc(76px + env(safe-area-inset-bottom))}
+.slide img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}
+.nv{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));width:52px;height:52px}
+.nv.p{left:calc(50% - 64px)}.nv.n{left:calc(50% + 12px)}
+@media(min-width:900px){.nv{bottom:auto;top:50%}.nv.p{left:20px}.nv.n{left:auto;right:20px}.slide{padding-bottom:20px}}
+.zoom{position:fixed;inset:0;z-index:110;background:#0a0808;overflow:auto;display:none;overscroll-behavior:contain}
+.zoom.open{display:block}
+.zoom img{display:block;width:max(100%,1800px);max-width:none;margin:0 auto}
+.zoom .ic{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px}
+.vov .vw{flex:1;display:grid;place-items:center;padding:10px 12px calc(20px + env(safe-area-inset-bottom))}
+.vov .frame16{width:min(100%,1100px)}
+.vov p{color:var(--soft);font-size:13px;text-align:center;margin:12px 0 0}
+</style>
+<div class="ov" id="rd" role="dialog" aria-modal="true" aria-label="Panel a pantalla completa">
+  <div class="ovt"><div><b id="rdL"></b><span id="rdT"></span></div><span class="cnt" id="rdC"></span>
+    <button class="ic" id="rdZ" aria-label="Ampliar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M11 8v6M8 11h6M20 20l-4-4"/></svg></button>
+    <button class="ic" id="rdX" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="track" id="track"></div>
+  <button class="ic nv p" id="rdP" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="ic nv n" id="rdN" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<div class="zoom" id="zoom"><img id="zimg" alt=""><button class="ic" id="zX" aria-label="Cerrar ampliación"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="ov vov" id="vo" role="dialog" aria-modal="true" aria-label="Vídeo">
+  <div class="ovt"><div><b id="voL"></b><span id="voT"></span></div><button class="ic" id="voX" aria-label="Cerrar vídeo"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="vw"><div style="width:min(100%,1100px)"><div class="frame16" id="vf"></div><p>Si el vídeo no se reproduce, <a id="vlink" href="#" target="_blank" rel="noopener">ábrelo en YouTube</a>.</p></div></div>
+</div>
+
+<script>
+{
+const CONFIG={video:'', padlet:''};
+const DATA={"panels": [{"f": "01_Panel_01_Presentacion_y_creditos_45x70.jpg", "w": 1550, "h": 2400, "lab": "Panel 1", "t": "Fulgencio Romera Asensio", "s": "«Pasión por enseñar» · Puerto Lumbreras (Región de Murcia) · 1923 – 2021"}, {"f": "02_Panel_02_Cronologia_95x70.jpg", "w": 2400, "h": 1772, "lab": "Panel 2", "t": "La vida del Maestro", "s": "Su vida, año a año", "q": "Tu mejor amigo es un libro, nunca te va a fallar", "qa": "Fulgencio Romera Asensio"}, {"f": "03_Contexto_I_1923-1936_50x70.jpg", "w": 1719, "h": 2400, "lab": "Contexto histórico I", "t": "Raíces: infancia y juventud", "s": "Entre la crisis europea y la ilusión por enseñar de la Segunda República"}, {"f": "04_Panel_03_Raices_100x70.jpg", "w": 2400, "h": 1684, "lab": "Panel 3", "t": "Raíces, infancia y juventud", "s": "1923 – 1936", "media": [["YN2dEZNB_x8", "Fulgencio habla de su nacimiento y su infancia"]]}, {"f": "05_Contexto_II_1936-1945_50x70.jpg", "w": 1719, "h": 2400, "lab": "Contexto histórico II", "t": "Aprender para enseñar", "s": "La educación como refugio y esperanza frente al conflicto y la posguerra"}, {"f": "06_Panel_04_Autodidacta_45x70.jpg", "w": 1549, "h": 2400, "lab": "Panel 4", "t": "Aprender para enseñar: el autodidacta", "s": "1936 – 1945", "media": [["AaHGLOOLfEI", "Fulgencio relata cómo aprendió a escribir a máquina y las vicisitudes de la posguerra"], ["Sk1V2jUyrvI", "Fulgencio habla de la posguerra y narra su viaje a Marruecos y su periodo en el servicio militar"]]}, {"f": "07_Contexto_III_1947-1953_50x70.jpg", "w": 1719, "h": 2400, "lab": "Contexto histórico III", "t": "De casa en casa: la primera escuela", "s": "Entre la autarquía, la Guerra Fría y el anhelo de un municipio propio"}, {"f": "08_Panel_05_Barranco_45x70.jpg", "w": 1550, "h": 2400, "lab": "Panel 5", "t": "Una escuela que cabía en una casa", "s": "El Barranco"}, {"f": "09_Contexto_IV_1954-1960_50x70.jpg", "w": 1720, "h": 2400, "lab": "Contexto histórico IV", "t": "Una escuela en una casa", "s": "La emancipación municipal de Puerto Lumbreras y el nacimiento de los espacios de estudio"}, {"f": "10_Panel_06_Lepanto_45x70.jpg", "w": 1550, "h": 2400, "lab": "Panel 6", "t": "Una escuela que cabía en su nueva casa", "s": "Calle Lepanto, n.º 5 · 1954 – 1960"}, {"f": "11_Panel_07_Legado_documental_100x70.jpg", "w": 2400, "h": 1684, "lab": "Panel 7", "t": "Legado documental", "s": ""}, {"f": "12_Panel_08_Academia_45x70.jpg", "w": 1549, "h": 2400, "lab": "Panel 8", "t": "De la escuela de la vida a la Academia", "s": "Nace la Academia · 1960", "q": "Todo está en los libros, basta con saber leer y entender", "qa": "Fulgencio Romera Asensio"}, {"f": "13_Contexto_V_1960-1978_50x70.jpg", "w": 1719, "h": 2400, "lab": "Contexto histórico V", "t": "Calle Lepanto", "s": "La universalización de la enseñanza básica y un referente educativo en el corazón de Puerto Lumbreras"}, {"f": "14_Panel_09_Ya_si_la_Academia_90x70.jpg", "w": 2400, "h": 1870, "lab": "Panel 9", "t": "Ya sí, la Academia Fulgencio Romera Asensio", "s": "1960 – 1978"}, {"f": "15_Panel_10_Diplomas_90x70.jpg", "w": 2400, "h": 1870, "lab": "Panel 10", "t": "El mérito demostrado", "s": "Diplomas de la Academia · 1960 – 1991"}, {"f": "16_Contexto_VI_1978-1988_50x70.jpg", "w": 1719, "h": 2400, "lab": "Contexto histórico VI", "t": "La Academia se traslada", "s": "Democracia, autonomía regional y profesionalización de la enseñanza complementaria"}, {"f": "17_Panel_11_Granados_45x70.jpg", "w": 1550, "h": 2400, "lab": "Panel 11", "t": "Traslado de la Academia a calle Enrique Granados, n.º 2", "s": "1978"}, {"f": "18_Panel_12_Preparar_para_la_vida_100x70.jpg", "w": 2400, "h": 1684, "lab": "Panel 12", "t": "Preparar para la vida", "s": "1960 – 1988"}, {"f": "19_Panel_13_Antiguos_alumnos_100x70.jpg", "w": 2400, "h": 1684, "lab": "Panel 13", "t": "Sus antiguos alumnos le devuelven el cariño", "s": "Año 2000"}, {"f": "20_Contexto_VII_1988-2000_50x70.jpg", "w": 1719, "h": 2400, "lab": "Contexto histórico VII", "t": "Preparar para la vida", "s": "Hacia el siglo XXI: educación integral, nuevas tecnologías y sociedad del conocimiento"}, {"f": "21_Panel_14_Sus_voces_100x70.jpg", "w": 2400, "h": 1684, "lab": "Panel 14", "t": "Sus voces lo recuerdan", "s": "Homenaje del año 2000", "special": "r14"}, {"f": "22_Panel_15_Plaza_50x70.jpg", "w": 1720, "h": 2400, "lab": "Panel 15", "t": "Un pueblo le pone nombre a su gratitud", "s": "Año 2000 · Inauguración de la Plaza del Maestro Fulgencio Romera Asensio"}, {"f": "23_Panel_16_Medalla_45x70.jpg", "w": 1550, "h": 2400, "lab": "Panel 16", "t": "La medalla al mérito por la ciudad", "s": "2006 · Reconocimiento a una vida dedicada a los demás", "media": [["9JPLiIJMgoM", "Su discurso"]]}, {"f": "24_Panel_17_El_Maestro_libro_45x70.jpg", "w": 1550, "h": 2400, "lab": "Panel 17", "t": "El maestro visto por antiguos alumnos de diferentes generaciones", "s": "60 voces que germinan a partir de una misma semilla"}, {"f": "25_Panel_18_Libro_El_Maestro_Relatos_100x70.jpg", "w": 2400, "h": 1684, "lab": "Panel 18", "t": "Libro «El Maestro», 2020", "s": "Relatos en las voces de sus autores o de su entorno más cercano. Toca una cara para escuchar su relato.", "special": "r18"}, {"f": "26_Panel_19_Ruta_del_Maestro_45x70.jpg", "w": 1549, "h": 2400, "lab": "Panel 19", "t": "Ruta Maestro Fulgencio Romera Asensio", "s": "Año 2022"}, {"f": "27_Panel_20_103_anos_despues_45x70.jpg", "w": 1550, "h": 2400, "lab": "Panel 20", "t": "103 años después", "s": "", "q": "Los maestros verdaderos no dejan solamente alumnos, dejan huellas.", "qa": ""}], "chapters": [{"id": "c0", "yr": "", "t": "", "items": [0, 1]}, {"id": "c1", "yr": "1923 – 1936", "t": "Raíces: infancia y juventud", "s": "Entre la crisis europea y la ilusión por enseñar de la Segunda República", "cover": ["cx_calle", "Calle Mayor de Puerto Lumbreras, hacia 1920.", "Foto n.º 35 · «100 fotos de 50 años», Juan Romera Sánchez"], "ctx": 2, "items": [3]}, {"id": "c2", "yr": "1936 – 1945", "t": "Aprender para enseñar", "s": "La educación como refugio y esperanza frente al conflicto y la posguerra", "cover": ["cx_feria", "Feria del ganado vacuno en la parte de abajo de la rambla. Mayo de 1944.", "Foto n.º 74 · «100 fotos de 50 años», Juan Romera Sánchez"], "ctx": 4, "items": [5]}, {"id": "c3", "yr": "1947 – 1953", "t": "De casa en casa: la primera escuela", "s": "Entre la autarquía, la Guerra Fría y el anhelo de un municipio propio", "cover": ["cx_castillo", "Panorámica del casco antiguo con un joven lumbrerense, desde la cima del Castillo. Hacia 1950.", "«Álbum familiar de la Región de Murcia. · Puerto Lumbreras» · Archivo General de la Región de Murcia"], "ctx": 6, "items": [7]}, {"id": "c4", "yr": "1954 – 1960", "t": "Una escuela en una casa", "s": "La emancipación municipal de Puerto Lumbreras y el nacimiento de los espacios de estudio", "cover": ["cx_tedeum", "Te Deum en la iglesia de Nuestra Señora del Rosario por la instalación del Ayuntamiento, 1958.", "Foto n.º 1 · «100 fotos de 50 años», Juan Romera Sánchez"], "ctx": 8, "items": [9, 10, 11]}, {"id": "c5", "yr": "1960 – 1978", "t": "Calle Lepanto", "s": "La universalización de la enseñanza básica y un referente educativo en el corazón de Puerto Lumbreras", "cover": ["cx2_escuelas", "Vista panorámica de antiguas escuelas, 1960.", "Foto Alfonso · Archivo General de la Región de Murcia"], "ctx": 12, "items": [13, 14]}, {"id": "c6", "yr": "1978 – 1988", "t": "La Academia se traslada", "s": "Democracia, autonomía regional y profesionalización de la enseñanza complementaria", "cover": ["P:17_Panel_11_Granados_45x70.jpg", "", ""], "ctx": 15, "items": [16, 17, 18]}, {"id": "c7", "yr": "1988 – 2000", "t": "Preparar para la vida", "s": "Hacia el siglo XXI: educación integral, nuevas tecnologías y sociedad del conocimiento", "cover": ["ctx_duendes", "Casa de los Duendes, adquirida por el Ayuntamiento, siendo alcalde D. José Cerrillo Barnés.", ""], "ctx": 19, "items": [20, 21, 22, 23, 24, 25, 26]}], "r14": [["diego", "Diego Muñoz Chacón", "", "Gracias en nombre de todos los niños pobres que usted sacó de la oscuridad.", "R9SDy8JJGws"], ["carmen", "Carmen Marín Muñoz", "", "Es para mí una gran alegría estar aquí esta noche con usted, maestro.", "wuUDtGL-LwY"], ["mariajose", "María Josefa Romera Viudez", "hija, catedrática de Filología Francesa", "En una época en la que la enseñanza no era obligatoria, esta escuela, esta institución, no pudo ser más pública ni hacer una política más social.", "lA5IvKgS0JU"], ["silvestre", "Silvestre Pérez Gea", "", "El imborrable recuerdo que llevaremos toda nuestra vida.", "L-mXKHfAgn4"], ["eduardo", "Eduardo Carrasco Sánchez", "", "El profesor incansable que volvía sobre el problema uno y otro día.", "I_Q5bELGNlI"], ["virtudes", "Virtudes Olivares", "", "Vaya mi sincero homenaje a D. Fulgencio el maestro, con este poema mío.", "v43ZdpCgBeI"], ["juanromera", "Juan Romera Sánchez", "", "Estamos en una celebración de reconocimiento y de agradecimiento a Fulgencio. A lo que has hecho y a lo que has producido.", "_mWDoHo7TxY"], ["cerrillo", "José Cerrillo Barnés", "alcalde de Puerto Lumbreras", "El próximo día 7 haremos la inauguración de la plaza que le dedicamos todos los lumbrerenses, por la labor que él ha desarrollado en nuestro pueblo.", "ElEoXVHpmWg"], ["hombre", "Pedro Martínez García", "maestro", "Tú has sido siempre un maestro y de los brillantes de Puerto Lumbreras.", "S-x4LS6YGyk"], ["mujer", "Guadalupe Vallejo Lozano", "", "Gracias, maestro, por todo lo que ha hecho por todos y, en especial, por mi persona.", "sw86OAp4O7k"]], "r18": [["maria_josefa", "María Josefa Romera Viudez", "", "Vt_O6FnHVDk"], ["diego_munoz", "Diego Muñoz Chacón", "Grabado por José M.ª Sánchez Pertusa", "OekHg3upvos"], ["carmen_marin", "Carmen Marín Muñoz", "", "6SjLe7WhyEM"], ["ana_mari_garcia", "Ana María García Sánchez", "", "2CMwAsFFd4M"], ["benito_guirao", "Benito Guirao García", "Grabado por su esposa Fina Marín", "ziB986R2vfc"], ["eduardo_carrasco", "Eduardo Carrasco Guirao", "", "Zu93V1PGYOo"], ["emilio_garcia", "Emilio García García", "", "-lnzZd0-Gws"], ["francisco_navarro", "Francisco Navarro Martínez", "", "E7hWm4NXFWA"], ["isabel_garcia_m", "Isabel Manzanares García", "", "rmYl3NZfIGQ"], ["joaquin_quinonero", "Joaquín Quiñonero Romera", "", "NyPjprGFOm4"], ["pepe_molina", "José Antonio Molina Pérez «Pepe Molina»", "Grabado por María Josefa Romera Viudez", "536PHuiOTyQ"], ["pepe_cerrillo", "José Cerrillo Barnés", "", "U8SkQOYNBcw"], ["jose_garcia_olivares", "José García Olivares «el Macoco»", "Grabado por su hija Adelina", "b1eTysnfisg"], ["pepe_gomez", "José Gómez García «Pepe Gómez»", "Grabado por su nieto Juan José Montesinos Gómez", "CD2bI2-bZqQ"], ["juan_miguel_perez", "Juan Miguel Pérez Morales", "", "I7_nYNk0qls"], ["juan_romera", "Juan Romera Giménez", "Grabado por su hijo Javier", "U304dNAb0e4"], ["juana_mari_garcia", "Juana Mari García Mateos", "Grabado por su hija Irene", "2YOH8dQCwyw"], ["juanita_sanchez", "Juanita Sánchez Peralta", "Grabado por su hija Elisa", "46loxtrZHMc"], ["lucas_garcia", "Lucas García Navarro «Lucas Oliver»", "", "Ug---U40PXM"], ["guadalupe_vallejo", "Lupe Vallejo Lozano", "", "60mkecSvVx0"], ["marcos_garcia", "Marcos García Romera", "", "-5cJLrxEVsc"], ["maricarmen_martin", "Mari Carmen Martínez López", "", "pbqEs-zjtMI"], ["maricarmen_perez", "Mari Carmen Pérez Parra", "", "JKtF_DzuZx0"], ["maria_concepcion", "María Concepción Pérez de Carrión García", "Grabado por su hija Ana", "4F-Guzn_LZw"], ["miguel_gabarron", "Miguel Gabarrón Mateos", "", "C9QyglzTYgs"], ["paquita_garcia", "Paquita García Aznar", "", "vgTmVjfiDVQ"], ["pedro_garcia_pedrin", "Pedro García García «Pedrín el Tengo»", "Grabado por su hijo Ginés García Millán", "BPVqf0YuV0E"], ["silvestre", "Silvestre Pérez Gea", "", "XnDzMMCyoq0"], ["irene", "Irene Cruz Romera", "", "6UgyAe_kvew"], ["jose_munoz", "Josefa Muñoz Romera", "", "nDiCNH5eziI"], ["rafael_sanchez", "Rafael Sánchez Romera", "", "NPpWrpf_BwM"], ["sergio_sanchez", "Sergio Sánchez Romera", "", "GR7Dpeyf37k"], ["isabel_viudez_anabel_parra", "Isabel Viudez Piernas", "Grabado por su hija Anabel Parra", "yeDobPmdzxY"], ["linita_viudez", "Linita Viudez Lozano", "", "cmRYDmhCjIo"], ["mari_lina", "Mari Lina Romera Viudez", "", "g7REo6g8sRk"]]};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D='media/paneles/';
+const PL='<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>';
+const mv=(id,t,sub)=>`<button class="mv" data-v="${esc(id)}" data-t="${esc(t)}"><span class="pl">${PL}</span><span>${esc(t)}${sub?`<small>${esc(sub)}</small>`:''}</span></button>`;
+const P=DATA.panels,CH=DATA.chapters;
+let h='';
+CH.forEach((c,ci)=>{
+  if(c.cover){h+=`<section class="sc cov" id="${c.id}" data-t="${esc(c.yr+' · '+c.t)}"><div class="bg" style="background-image:url(${c.cover[0].startsWith('P:')?D+'mini/'+c.cover[0].slice(2):'media/fotos/'+c.cover[0]+'.jpg'})"></div><div class="tx">
+  <div class="yr in-up">${esc(c.yr)}</div><h2 class="in-up d1">${esc(c.t)}</h2>${c.s?`<p class="s in-up d2">${esc(c.s)}</p>`:''}
+  ${c.ctx!=null?`<button class="ctxb in-up d3" data-r="${c.ctx}">Leer el contexto histórico</button>`:''}
+  ${c.cover[1]?`<p class="ph in-up d4">${esc(c.cover[1])}${c.cover[2]?' · '+esc(c.cover[2]):''}</p>`:''}</div></section>`;}
+  c.items.forEach(i=>{const p=P[i];const wide=p.w>p.h;
+    let extra='';
+    if(p.q)extra+=`<blockquote class="q in-up d3">«${esc(p.q)}»${p.qa?`<cite>${esc(p.qa)}</cite>`:''}</blockquote>`;
+    if(p.media)extra+=`<div class="med in-up d4">${p.media.map(m=>mv(m[0],m[1],'Vídeo · se ve aquí mismo')).join('')}</div>`;
+    if(p.special==='r14')extra+=`<div class="voices in-up d4">${DATA.r14.map(v=>`<div class="vc"><div class="hd"><img src="media/caras14/${v[0]}.jpg" alt="" loading="lazy"><div><b>${esc(v[1])}</b>${v[2]?`<small>${esc(v[2])}</small>`:''}</div></div><p>«${esc(v[3])}»</p>${mv(v[4],'Ver su intervención','')}</div>`).join('')}</div>`;
+    if(p.special==='r18')extra+=`<div class="rel in-up d4">${DATA.r18.map(r=>`<button class="rp" data-v="${esc(r[3])}" data-t="${esc(r[1])}"><span class="av"><img src="media/caras18/${r[0]}.jpg" alt="" loading="lazy"><i>${PL}</i></span><span>${esc(r[1])}${r[2]?`<small>${esc(r[2])}</small>`:''}</span></button>`).join('')}</div>`;
+    const big=p.special==='r18'||p.special==='r14';
+    h+=`<section class="sc pn${wide?' wide':''}" id="p${i}" data-t="${esc(p.lab+' · '+p.t)}"><div class="wrap" ${big?'style="grid-template-columns:1fr"':''}>
+    <button class="shot in-up" data-r="${i}" aria-label="Leer ${esc(p.lab)} a pantalla completa" ${big?'style="max-width:900px"':''}><img src="${D}mini/${p.f}" alt="" loading="lazy" width="${p.w}" height="${p.h}"><span class="tap">Toca para leer</span></button>
+    <div><p class="lab in-up d1">${esc(p.lab)}</p><h3 class="in-up d1">${esc(p.t)}</h3>${p.s?`<p class="sub in-up d2">${esc(p.s)}</p>`:''}${extra}</div></div></section>`;});
+});
+document.getElementById('story').innerHTML=h;
+
+const vbox=document.getElementById('vbox');
+vbox.innerHTML=CONFIG.video?`<button class="playbig" id="vplay" aria-label="Reproducir vídeo de presentación">${PL}</button>`:`<div class="soon"><b>Próximamente</b>El vídeo de presentación estará aquí muy pronto.</div>`;
+const pad=document.getElementById('padbox');
+pad.innerHTML=CONFIG.padlet?`<div class="pad"><iframe src="${esc(CONFIG.padlet)}" title="Muro de recuerdos" allow="camera;microphone;geolocation" loading="lazy"></iframe></div><a class="btn" href="${esc(CONFIG.padlet)}" target="_blank" rel="noopener">Escribir en el muro</a>`:`<div class="padsoon">El muro de recuerdos estará disponible muy pronto.</div>`;
+
+const secs=[...document.querySelectorAll('.sc')];
+const bar=document.getElementById('bar'),barT=document.getElementById('barT'),prog=document.getElementById('prog');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');if(e.intersectionRatio>.35){barT.textContent=e.target.dataset.t||'';bar.classList.toggle('show',e.target.id!=='inicio')}}}),{threshold:[.15,.4]});
+secs.forEach(s=>io.observe(s));
+addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;prog.style.width=(m>0?scrollY/m*100:0)+'%'},{passive:true});
+document.getElementById('go').addEventListener('click',()=>document.getElementById('video').scrollIntoView({behavior:'smooth'}));
+document.getElementById('again').addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+
+const rd=document.getElementById('rd'),tr=document.getElementById('track'),zoom=document.getElementById('zoom'),zimg=document.getElementById('zimg');
+tr.innerHTML=P.map(p=>`<div class="slide"><img data-src="${D}${p.f}" alt="${esc(p.lab+' · '+p.t)}"></div>`).join('');
+const sl=[...tr.children];let cur=0,last=null,tm;
+const ld=i=>{const im=sl[i]&&sl[i].firstChild;if(im&&!im.src)im.src=im.dataset.src};
+const inf=i=>{cur=i;document.getElementById('rdL').textContent=P[i].lab;document.getElementById('rdT').textContent=P[i].t;document.getElementById('rdC').textContent=(i+1)+' / '+P.length;[i-1,i,i+1].forEach(j=>ld((j+P.length)%P.length))};
+const go=(i,sm=true)=>{i=(i+P.length)%P.length;inf(i);tr.scrollTo({left:i*tr.clientWidth,behavior:sm?'smooth':'auto'})};
+const lock=v=>document.documentElement.style.overflow=v?'hidden':'';
+const openR=i=>{last=document.activeElement;rd.classList.add('open');lock(1);requestAnimationFrame(()=>go(i,false))};
+const closeR=()=>{rd.classList.remove('open');zoom.classList.remove('open');lock(0);last&&last.focus()};
+tr.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==cur)inf(i)},60)});
+document.getElementById('rdX').onclick=closeR;document.getElementById('rdP').onclick=()=>go(cur-1);document.getElementById('rdN').onclick=()=>go(cur+1);
+const zin=()=>{zimg.src=D+P[cur].f;zoom.classList.add('open');zoom.scrollTo(0,0)};
+document.getElementById('rdZ').onclick=zin;tr.addEventListener('click',e=>{if(e.target.tagName==='IMG')zin()});
+zoom.addEventListener('click',()=>zoom.classList.remove('open'));
+
+const vo=document.getElementById('vo'),vf=document.getElementById('vf');
+const openV=(id,t,l)=>{last=document.activeElement;document.getElementById('voL').textContent=l||'Vídeo';document.getElementById('voT').textContent=t;document.getElementById('vlink').href='https://youtu.be/'+id;
+  vf.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1" title="${esc(t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;vo.classList.add('open');lock(1)};
+const closeV=()=>{vf.innerHTML='';vo.classList.remove('open');lock(0);last&&last.focus()};
+document.getElementById('voX').onclick=closeV;
+document.addEventListener('click',e=>{const r=e.target.closest('[data-r]');if(r&&!rd.contains(r)){openR(+r.dataset.r);return}
+  const v=e.target.closest('[data-v]');if(v){const s=v.closest('.sc');openV(v.dataset.v,v.dataset.t,s&&s.dataset.t)}});
+document.addEventListener('click',e=>{if(e.target.id==='vplay')openV(CONFIG.video,'Vídeo de presentación','Exposición «Pasión por enseñar»')});
+addEventListener('keydown',e=>{if(vo.classList.contains('open')){if(e.key==='Escape')closeV();return}
+  if(!rd.classList.contains('open'))return;if(e.key==='Escape'){zoom.classList.contains('open')?zoom.classList.remove('open'):closeR()}else if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1)});
+addEventListener('resize',()=>{if(rd.classList.contains('open'))tr.scrollTo({left:cur*tr.clientWidth})});
+}
+</script>
+</body>
+</html>
